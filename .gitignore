@@ -1,0 +1,21 @@
+# IAR build output / per-user settings
+firmware/Debug/
+firmware/Release/
+firmware/settings/
+*.dep
+*.ewt
+*.log
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Generated submission file
+firmware/submit/
+*.bak
