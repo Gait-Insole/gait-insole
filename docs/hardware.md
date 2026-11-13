@@ -1,4 +1,4 @@
-# 하드웨어 (A 담당)
+# 하드웨어 (A)
 
 > 담당: 황희수 (A. 하드웨어·센서)
 > 핀맵 출처: `firmware/App/board_config.h` — 현재 **임시안**, 11/14 B 확정 후 이 문서도 다시 맞출 것
@@ -17,7 +17,7 @@
 | FSR 뒤꿈치 | 신호 (분압 노드) | A0 | PA0 | ADC1 ch0, `fsr_sample_t.heel` |
 | FSR 엄지 쪽 | 신호 (분압 노드) | A1 | PA1 | ADC1 ch1, `fsr_sample_t.inner` |
 | FSR 새끼 쪽 | 신호 (분압 노드) | A2 | PA4 | ADC1 ch4, `fsr_sample_t.outer` |
-| FSR 3개 공통 | 전원 | 3V3 | - | **반드시 3.3V** |
+| FSR 3개 공통 | 전원 | 3V3 | - | - |
 | 분압 저항 3개 | 한쪽 끝 | GND | - | 빵판 GND 줄 |
 | 진동 모듈 | IN | D10 | PB6 | TIM4 CH1 PWM |
 | 진동 모듈 | VCC / GND | 5V / GND | - | VCC 전압은 모듈 표기 확인 후 확정 |
