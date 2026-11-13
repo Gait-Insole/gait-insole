@@ -1,0 +1,4 @@
+sensor,x_mm,y_mm,note
+heel,0,0,origin = heel sensor center
+inner,40,150,1st metatarsal head (big toe side)
+outer,-30,130,5th metatarsal head (little toe side)
