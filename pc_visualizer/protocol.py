@@ -1,7 +1,9 @@
 """Packet format shared with firmware.
 
+※ 참고용 (더 이상 갱신하지 않음). PC 프로그램은 MATLAB으로 바뀌었고,
+  패킷 상수의 기준은 firmware/App/protocol.h 와 pc_visualizer/gaitProtocol.m 임.
+
 Owner: C (changes need B + C + D agreement)
-Keep in sync with firmware/App/protocol.h
 """
 import struct
 

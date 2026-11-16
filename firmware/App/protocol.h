@@ -2,7 +2,8 @@
  * protocol.h - 보드와 PC가 주고받는 패킷 형식 (양쪽이 지켜야 하는 약속)
  * 담당: C (바꾸려면 B, C, D 세 명 합의 필요)
  *
- * PC 쪽 pc_visualizer/protocol.py 와 값이 항상 같아야 함. 하나를 바꾸면 둘 다 바꿀 것.
+ * PC 쪽 pc_visualizer/gaitProtocol.m (MATLAB) 과 값이 항상 같아야 함. 하나를 바꾸면 둘 다 바꿀 것.
+ * (pc_visualizer/protocol.py 는 예전 Python 버전으로, 참고용으로만 남아 있고 갱신하지 않음)
  * 자세한 규격: docs/project-plan.md 4장
  */
 #ifndef PROTOCOL_H

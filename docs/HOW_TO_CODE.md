@@ -40,7 +40,7 @@ PC에서 진동 명령이 오면: `bt_read_byte()` → `packet_parse_byte()` →
 | **A. 하드웨어** | `docs/` (회로도, 측정표), `data/` (측정값 CSV) | 코드 없음. 저항값·센서 좌표를 B·D에게 전달 |
 | **B. 펌웨어 코어** | `App/app.c`, `fsr.c`, `vib.c`, `button.c`, `board_config.h`, `app_config.h` | `fsr_init/read/calibrate_zero`, `vib_init/pulse/stop`, `button_init`, `tick_timer_init` + 각 IRQ 핸들러 |
 | **C. 통신·알고리즘** | `App/bt.c`, `packet.c`, `gait.c`, `protocol.h` | `bt_init/send` + USART IRQ, `packet_build_data/parse_byte`, `gait_update` |
-| **D. PC 시각화** | `pc_visualizer/` 전체 | PyQt 화면 |
+| **D. PC 시각화** | `pc_visualizer/` 전체 | MATLAB 화면 (`GaitVisualizer.m`) |
 
 - `.h` 파일 = **약속(계약서)**. 함수 이름·인자를 바꾸려면 그 함수를 쓰는 사람과 먼저 합의하세요.
 - `.c` 파일 = **내 구현**. 안쪽은 마음대로 바꿔도 됩니다.
@@ -103,12 +103,10 @@ IRQ 핸들러도 `board_config.h`의 이름을 써요. 예를 들어 `button.c`�
 
 - **B**: 모듈 하나씩. 예) `vib_pulse(50, 1000)`만 호출해서 1초 진동하는지 확인
 - **C**: `gait.c`, `packet.c`는 PC의 gcc로도 컴파일됩니다. `data/`의 CSV를 읽어서 `gait_update()`에 넣어보는 작은 테스트 프로그램을 만들어 쓰세요. HC-06은 PC 터미널 프로그램으로 문자열 송수신부터 확인하세요.
-- **D**: 보드가 없어도 `protocol.py`로 가짜 패킷을 만들어서 화면을 테스트할 수 있어요.
-  ```python
-  import struct, protocol as p
-  body = struct.pack("<cBI3HB", b"L", 0, 0, 100, 200, 300, 0)
-  pkt = bytes([0xAA, 0x55]) + body + bytes([p.checksum(body)])
-  print(p.parse_data_packet(pkt))
+- **D**: 보드가 없어도 `GaitVisualizer`의 "가짜 데이터" 모드로 화면을 테스트할 수 있어요. 함수 단위 테스트는 `pc_visualizer/`에서 `runtests('tests')`.
+  ```matlab
+  pkt = buildDataPacket('L', 0, 0, 100, 200, 300, 0);   % 가짜 패킷 1개
+  p = parsePacketStream(pkt)
   ```
 
 ---
@@ -131,4 +129,4 @@ python tools/merge_for_submit.py
 |---|---|
 | 빌드 에러 | 에러 메시지 전체를 단톡방에 공유 |
 | 함수 인자를 바꾸고 싶음 | `.h` 수정 전에 그 함수를 쓰는 사람과 합의 |
-| 패킷 형식을 바꾸고 싶음 | B·C·D 합의 후 `protocol.h`와 `protocol.py`를 **같이** 수정 |
+| 패킷 형식을 바꾸고 싶음 | B·C·D 합의 후 `protocol.h`와 `gaitProtocol.m`을 **같이** 수정 |
