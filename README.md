@@ -6,7 +6,7 @@
 - `firmware/` : IAR EWARM 프로젝트 (`gait.eww`를 열면 됨)
   - `App/` : 우리가 작성하는 모듈 (fsr, vib, button, bt, packet, gait, app)
   - `lib/` : StdPeriph V1.9.0 + CMSIS 복사본 (수정 금지)
-- `pc_visualizer/` : Python / PyQt
+- `pc_visualizer/` : MATLAB R2026b (uifigure)
 - `docs/` : 문서 (`HOW_TO_CODE.md` 작업 방법, `CONVENTIONS.md` 코드 규칙·함수 목록, `project-plan.md` 일정·역할)
 - `data/` : 보행 녹화 데이터 (CSV)
 - `tools/` : 제출용 main.c 합치기 스크립트

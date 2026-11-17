@@ -8,12 +8,14 @@
 | C 타입 | `_t` 접미어 | `fsr_sample_t`, `pc_cmd_t` |
 | 파일 내부 전역 | `static` + `s_` 접두어 | `s_seq` |
 | 단위 | 변수명 끝에 | `time_ms`, `duty_pct`, `load_g` |
-| Python | PEP8 | `parse_packet()`, `class HeatmapView` |
+| MATLAB 함수 | camelCase, 파일 하나에 공개 함수 하나 | `parsePacketStream()`, `computeCop()` |
+| MATLAB 클래스 | PascalCase | `GaitVisualizer`, `FakeBoard` |
+| MATLAB 설정·패킷 필드 | snake_case + 단위 | `cfg.shift_threshold_pct`, `p.time_ms` |
 
 ## 모듈
 - 모듈마다 `App/xxx.c` + `App/xxx.h`. 외부에 공개할 것만 `.h`에 선언.
 - `gait.c`, `packet.c`는 stm32/StdPeriph 헤더 금지 (PC에서 테스트 가능하게). 설정값은 `app_config.h`만 include.
-- 패킷 상수는 `App/protocol.h` 와 `pc_visualizer/protocol.py` 두 곳만. 바꿀 땐 둘 다.
+- 패킷 상수는 `App/protocol.h` 와 `pc_visualizer/gaitProtocol.m` 두 곳만. 바꿀 땐 둘 다. (`pc_visualizer/protocol.py`는 참고용, 갱신 안 함)
 
 ## 헤더별 함수 목록 (`firmware/App/`)
 > `.h` = 팀원끼리의 약속. 함수 이름·인자를 바꾸려면 **구현하는 사람 + 쓰는 사람**이 합의 후 수정.
@@ -50,12 +52,13 @@
 ### 설정 헤더 (함수 없음)
 | 헤더 | 내용 | 담당 |
 |---|---|---|
-| `protocol.h` | 패킷 헤더 바이트, 바이트 위치, `FLAG_*` 비트, 명령 코드 (`protocol.py`와 동일하게) | C (B·C·D 합의) |
+| `protocol.h` | 패킷 헤더 바이트, 바이트 위치, `FLAG_*` 비트, 명령 코드 (`gaitProtocol.m`과 동일하게) | C (B·C·D 합의) |
 | `app_config.h` | `FOOT_ID`, `SAMPLE_PERIOD_MS`, `BT_BAUDRATE`, HC-06 설정 메모 (순수 C) | B |
 | `board_config.h` | 핀·타이머·인터럽트 이름 (`VIB_GPIO_PIN`, `BT_IRQHandler` 등) | B |
 
 ## 주석 / 커밋
 - 주석: 한국어 OK. 소스 파일은 **UTF-8 (BOM 포함)** 으로 저장 (IAR에서 한글 깨짐 방지)
+  - 예외: MATLAB `.m` 파일은 **BOM 없는 UTF-8** (MATLAB 에디터 기본값. BOM을 넣으면 저장할 때마다 diff가 생김)
 - 커밋 메시지: 영어
 - 커밋 메시지 예: `fsr: add ADC scan with DMA`
 
