@@ -9,15 +9,15 @@ end
 
 % ---------------- buildVibrateCmd ----------------
 function testVibrateCmdBytes(tc)
-% 세기 70% = 0x46, 300ms = 30(0x1E), 체크섬 = 01 ^ 46 ^ 1E = 0x59
-tc.verifyEqual(buildVibrateCmd(70, 300), uint8([0xAA 0x56 0x01 0x46 0x1E 0x59]));
+% 세기 80% = 0x50, 횟수 3, 체크섬 = 01 ^ 50 ^ 03 = 0x52 (test_packet.c와 같은 예제)
+tc.verifyEqual(buildVibrateCmd(80, 3), uint8([0xAA 0x56 0x01 0x50 0x03 0x52]));
 end
 
 function testVibrateCmdClamp(tc)
-cmd = buildVibrateCmd(150, 5000);
+cmd = buildVibrateCmd(150, 99);
 tc.verifyEqual(cmd(4), uint8(100));
-tc.verifyEqual(cmd(5), uint8(255));
-cmd = buildVibrateCmd(-5, 9);
+tc.verifyEqual(cmd(5), uint8(gaitProtocol().CMD_VIB_COUNT_MAX));
+cmd = buildVibrateCmd(-5, -1);
 tc.verifyEqual(cmd(4:5), uint8([0 0]));
 tc.verifyNumElements(cmd, gaitProtocol().CMD_LEN);
 end

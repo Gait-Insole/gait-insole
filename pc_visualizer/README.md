@@ -29,7 +29,7 @@ runtests('tests')
 | 파일 | 역할 |
 |---|---|
 | `GaitVisualizer.m` | 화면 (uifigure 클래스). 10Hz 타이머 하나가 읽기 → 파싱 → 판정 → 그리기를 처리 |
-| `gaitConfig.m` | **바꿀 수 있는 값 전부** (센서 좌표, 쏠림 기준, 진동 세기/시간, 화면 설정) |
+| `gaitConfig.m` | **바꿀 수 있는 값 전부** (센서 좌표, 쏠림 기준, 진동 세기/횟수, 화면 설정) |
 | `gaitProtocol.m` | 패킷 상수. `firmware/App/protocol.h`와 값이 같아야 함 |
 | `parsePacketStream.m` | 바이트 덩어리 → 패킷 (헤더 + 발 ID + 체크섬으로 확인) |
 | `buildDataPacket.m` / `buildVibrateCmd.m` | 데이터 패킷 만들기(테스트용) / 진동 명령 만들기 |

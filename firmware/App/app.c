@@ -9,7 +9,7 @@
  *   fsr_read(센서 읽기) -> gait_update(이상 판정) -> 이상하면 진동
  *   -> packet_build_data(패킷 만들기) -> bt_send(PC로 전송)
  * 항상 하는 일:
- *   bt_read_byte(PC에서 온 바이트) -> packet_parse_byte(명령 해석) -> vib_pulse(진동)
+ *   bt_read_byte(PC에서 온 바이트) -> packet_parse_byte(명령 해석) -> vib_pattern(횟수 진동)
  */
 #include "stm32f4xx.h"
 #include "board_config.h"
@@ -93,7 +93,7 @@ static void handle_pc_commands(void)
     pc_cmd_t cmd;
     while (bt_read_byte(&b)) {
         if (packet_parse_byte(b, &cmd) && cmd.cmd == CMD_VIBRATE) {
-            vib_pulse(cmd.duty_pct, cmd.duration_ms);   /* 좌우 쏠림 경고 (PC가 판정) */
+            vib_pattern(cmd.duty_pct, cmd.count);       /* 좌우 쏠림 경고 (PC가 판정), count번 진동 */
         }
     }
 }

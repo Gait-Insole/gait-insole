@@ -32,7 +32,7 @@ cfg.shift_min_total     = 300;      % 양발 평균 하중 합이 이보다 작�
 % ---- 좌우 쏠림 진동 명령 ----
 % TODO(B·C·D): 진동 모듈 테스트 후 결정
 cfg.vib_duty_pct    = 70;           % 세기 0~100%
-cfg.vib_duration_ms = 300;          % 지속 시간. 10ms 단위로 전송됨 (최대 2550ms)
+cfg.vib_count       = 2;            % 진동 횟수 1~5 (1회 길이·간격은 보드 app_config.h에 고정)
 
 % ---- 화면 ----
 cfg.refresh_hz      = 10;           % 화면 갱신 횟수 (초당). 패킷마다 그리지 않음
