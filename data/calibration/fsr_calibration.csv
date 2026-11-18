@@ -1,14 +1,15 @@
 sensor,resistor_ohm,load_kg,condition,voltage_v,adc,note
 heel,220,,foot_off,0.00,0,approx
-heel,220,,standing_both_feet,1.45,1800,approx
-heel,220,,standing_one_foot,1.61,2000,approx
-inner,220,,standing_tiptoe,1.93,2400,FSR under 1st metatarsal head
-heel,220,,heel_stomp_peak,2.66,3300,peak seen at 5Hz print; may be higher at 50Hz
-heel,220,0,scale,,,TBD (needs scale)
-heel,220,2,scale,,,TBD (needs scale)
-heel,220,5,scale,,,TBD (needs scale)
-heel,220,10,scale,,,TBD (needs scale)
-heel,220,15,scale,,,TBD (needs scale)
-heel,220,20,scale,,,TBD (needs scale)
-heel,220,30,scale,,,TBD (needs scale)
-heel,220,40,scale,,,TBD (needs scale)
+heel,220,,standing_both_feet,0.24,300,approx
+heel,220,,standing_one_foot,0.36,450,approx
+inner,220,,standing_tiptoe,0.20,250,FSR under 1st metatarsal head
+inner,220,,standing_tiptoe_one_foot,0.36,450,FSR under 1st metatarsal head
+heel,220,,heel_stomp,0.27,340,5Hz print missed the peak; real peak is higher
+heel,220,0.0,scale,0.00,1,target 0kg; 1st trial; reference only (varies with load distribution)
+heel,220,2.2,scale,0.05,60,target 2kg; 1st trial; reference only (varies with load distribution)
+heel,220,5.2,scale,0.10,128,target 5kg; 1st trial; reference only (varies with load distribution)
+heel,220,10.2,scale,0.19,232,target 10kg; 1st trial; reference only (varies with load distribution)
+heel,220,15.1,scale,0.34,422,target 15kg; 1st trial; reference only (varies with load distribution)
+heel,220,20.2,scale,0.38,466,target 20kg; 1st trial; reference only (varies with load distribution)
+heel,220,29.7,scale,0.40,496,target 30kg; 1st trial; reference only (varies with load distribution)
+heel,220,41.1,scale,0.41,513,target 40kg; 1st trial; reference only (varies with load distribution)
