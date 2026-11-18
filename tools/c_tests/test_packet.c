@@ -56,25 +56,28 @@ static int feed(const uint8_t *bytes, int n, pc_cmd_t *out)
 static void test_parse(void)
 {
     pc_cmd_t c;
-    /* MATLAB buildVibrateCmd(80, 300) = AA 56 01 50 1E (01^50^1E) */
-    uint8_t vib[6] = { 0xAA, 0x56, 0x01, 80, 30, 0x01 ^ 80 ^ 30 };
+    /* MATLAB buildVibrateCmd(80, 3) = AA 56 01 50 03 52 (01^50^03) */
+    uint8_t vib[6] = { 0xAA, 0x56, 0x01, 80, 3, 0x01 ^ 80 ^ 3 };
 
     memset(&c, 0, sizeof c);
-    CHECK(feed(vib, 6, &c) == 1 && c.cmd == CMD_VIBRATE && c.duty_pct == 80 && c.duration_ms == 300,
-          "parse: vibrate 80% 300ms");
+    CHECK(feed(vib, 6, &c) == 1 && c.cmd == CMD_VIBRATE && c.duty_pct == 80 && c.count == 3,
+          "parse: vibrate 80% x3");
 
-    uint8_t junk[] = { 0x00, 0x55, 0xAA, 0x13, 0xAA, 0xAA, 0x56, 0x01, 50, 10, 0x01 ^ 50 ^ 10 };
+    uint8_t junk[] = { 0x00, 0x55, 0xAA, 0x13, 0xAA, 0xAA, 0x56, 0x01, 50, 1, 0x01 ^ 50 ^ 1 };
     memset(&c, 0, sizeof c);
-    CHECK(feed(junk, (int)sizeof junk, &c) == 1 && c.duty_pct == 50 && c.duration_ms == 100,
+    CHECK(feed(junk, (int)sizeof junk, &c) == 1 && c.duty_pct == 50 && c.count == 1,
           "parse: junk + double AA before header");
 
-    uint8_t bad[6] = { 0xAA, 0x56, 0x01, 80, 30, 0x00 };
+    uint8_t bad[6] = { 0xAA, 0x56, 0x01, 80, 3, 0x00 };
     CHECK(feed(bad, 6, &c) == 0, "parse: bad checksum rejected");
     CHECK(feed(vib, 6, &c) == 1, "parse: next good packet after bad one");
 
     uint8_t over[6] = { 0xAA, 0x56, 0x01, 200, 255, 0x01 ^ 200 ^ 255 };
-    CHECK(feed(over, 6, &c) == 1 && c.duty_pct == 100 && c.duration_ms == 2550,
-          "parse: duty clipped to 100, max 2550ms");
+    CHECK(feed(over, 6, &c) == 1 && c.duty_pct == 100 && c.count == CMD_VIB_COUNT_MAX,
+          "parse: duty clipped to 100, count clipped to CMD_VIB_COUNT_MAX");
+
+    uint8_t stop[6] = { 0xAA, 0x56, 0x01, 80, 0, 0x01 ^ 80 ^ 0 };
+    CHECK(feed(stop, 6, &c) == 1 && c.count == 0, "parse: count 0 (stop)");
 
     /* 1바이트씩 나눠 들어와도 동작 (실제로는 인터럽트 -> 링버퍼 -> 1바이트씩) */
     int found = 0;

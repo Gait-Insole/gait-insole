@@ -325,9 +325,9 @@ static void handle_pc_cmd_log(void)       /* 모드 2, 3: PC 진동 명령 수�
             dbg_char("0123456789ABCDEF"[cmd.cmd & 0x0F]);
             dbg_str(" duty=");
             dbg_u32(cmd.duty_pct);
-            dbg_str("% dur=");
-            dbg_u32(cmd.duration_ms);
-            dbg_str("ms\r\n");
+            dbg_str("% count=");
+            dbg_u32(cmd.count);
+            dbg_str("\r\n");
         }
     }
 }

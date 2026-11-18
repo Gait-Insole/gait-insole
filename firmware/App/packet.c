@@ -9,10 +9,10 @@
 #include "app_config.h"   /* FOOT_ID (stm32 헤더 없는 순수 C 설정) */
 #include "packet.h"
 
-/* PC -> 보드 명령 패킷 안의 위치: AA 56 | 명령코드 | 세기 | 시간(10ms 단위) | 체크섬 */
+/* PC -> 보드 명령 패킷 안의 위치: AA 56 | 명령코드 | 세기 | 횟수 | 체크섬 */
 #define PKT_CMD_OFS_CODE    2
 #define PKT_CMD_OFS_DUTY    3
-#define PKT_CMD_OFS_DUR     4
+#define PKT_CMD_OFS_COUNT   4
 #define PKT_CMD_OFS_CSUM    5
 
 static uint8_t s_cmd_buf[PKT_CMD_LEN];   /* 명령 패킷을 모으는 공간 */
@@ -79,7 +79,7 @@ uint8_t packet_parse_byte(uint8_t b, pc_cmd_t *out)
         return 0;
     }
 
-    /* 상태 2~5: 명령코드, 세기, 시간, 체크섬을 차례로 모음 */
+    /* 상태 2~5: 명령코드, 세기, 횟수, 체크섬을 차례로 모음 */
     s_cmd_buf[s_cmd_idx++] = b;
     if (s_cmd_idx < PKT_CMD_LEN) {
         return 0;
@@ -92,6 +92,7 @@ uint8_t packet_parse_byte(uint8_t b, pc_cmd_t *out)
 
     out->cmd         = s_cmd_buf[PKT_CMD_OFS_CODE];
     out->duty_pct    = (s_cmd_buf[PKT_CMD_OFS_DUTY] > 100) ? 100 : s_cmd_buf[PKT_CMD_OFS_DUTY];
-    out->duration_ms = (uint16_t)(s_cmd_buf[PKT_CMD_OFS_DUR] * 10u);   /* 10ms 단위 -> ms */
+    out->count       = (s_cmd_buf[PKT_CMD_OFS_COUNT] > CMD_VIB_COUNT_MAX)
+                       ? CMD_VIB_COUNT_MAX : s_cmd_buf[PKT_CMD_OFS_COUNT];
     return 1;
 }

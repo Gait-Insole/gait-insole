@@ -28,8 +28,9 @@
 | | `void fsr_calibrate_zero(void)` | 지금 값을 영점으로 저장 | B |
 | `vib.h` | `void vib_init(void)` | PWM(TIM4) + 핀 초기화 | B |
 | | `void vib_pulse(uint8_t duty_pct, uint16_t duration_ms)` | 세기 %로 진동, 시간 지나면 자동 정지 | B |
+| | `void vib_pattern(uint8_t duty_pct, uint8_t count)` | 세기 %로 `count`번 진동 (1회 길이·간격은 `app_config.h`의 `VIB_ON_MS`/`VIB_OFF_MS`), 0이면 정지 | B |
 | | `void vib_stop(void)` | 즉시 정지 | B |
-| | `void vib_update(void)` | 20ms마다 호출, 남은 시간 관리 | B |
+| | `void vib_update(void)` | 20ms마다 호출, 남은 시간·켜짐/꺼짐 반복 관리 | B |
 | `button.h` | `void button_init(void)` | 버튼 핀 + EXTI + NVIC 초기화 | B |
 | | `uint8_t button_take_press(void)` | 눌렸으면 1 (한 번 읽으면 0으로) | B |
 | `bt.h` | `void bt_init(void)` | USART1 + 수신 인터럽트 초기화 | C |
@@ -56,11 +57,9 @@
 | `app_config.h` | `FOOT_ID`, `SAMPLE_PERIOD_MS`, `BT_BAUDRATE`, HC-06 설정 메모 (순수 C) | B |
 | `board_config.h` | 핀·타이머·인터럽트 이름 (`VIB_GPIO_PIN`, `BT_IRQHandler` 등) | B |
 
-## 주석 / 커밋
+## 주석
 - 주석: 한국어 OK. 소스 파일은 **UTF-8 (BOM 포함)** 으로 저장 (IAR에서 한글 깨짐 방지)
   - 예외: MATLAB `.m` 파일은 **BOM 없는 UTF-8** (MATLAB 에디터 기본값. BOM을 넣으면 저장할 때마다 diff가 생김)
-- 커밋 메시지: 영어
-- 커밋 메시지 예: `fsr: add ADC scan with DMA`
 
 ## Git
 - `main`은 항상 빌드되는 상태 유지
