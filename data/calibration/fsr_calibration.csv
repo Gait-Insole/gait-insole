@@ -1,22 +1,14 @@
 sensor,resistor_ohm,load_kg,condition,voltage_v,adc,note
-heel,1000,0,,,,
-heel,1000,2,,,,
-heel,1000,5,,,,
-heel,1000,10,,,,
-heel,1000,15,,,,
-heel,1000,20,,,,
-heel,3300,0,,,,
-heel,3300,2,,,,
-heel,3300,5,,,,
-heel,3300,10,,,,
-heel,3300,15,,,,
-heel,3300,20,,,,
-heel,10000,0,,,,
-heel,10000,2,,,,
-heel,10000,5,,,,
-heel,10000,10,,,,
-heel,10000,15,,,,
-heel,10000,20,,,,
-heel,,,foot_off,,,
-heel,,,standing,,,
-heel,,,heel_stomp,,,
+heel,220,,foot_off,0.00,0,approx
+heel,220,,standing_both_feet,1.45,1800,approx
+heel,220,,standing_one_foot,1.61,2000,approx
+inner,220,,standing_tiptoe,1.93,2400,FSR under 1st metatarsal head
+heel,220,,heel_stomp_peak,2.66,3300,peak seen at 5Hz print; may be higher at 50Hz
+heel,220,0,scale,,,TBD (needs scale)
+heel,220,2,scale,,,TBD (needs scale)
+heel,220,5,scale,,,TBD (needs scale)
+heel,220,10,scale,,,TBD (needs scale)
+heel,220,15,scale,,,TBD (needs scale)
+heel,220,20,scale,,,TBD (needs scale)
+heel,220,30,scale,,,TBD (needs scale)
+heel,220,40,scale,,,TBD (needs scale)
