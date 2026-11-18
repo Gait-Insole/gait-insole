@@ -47,7 +47,7 @@
 | 타입 | 정의된 곳 | 내용 |
 |---|---|---|
 | `fsr_sample_t` | `fsr.h` | `heel`, `inner`(엄지 쪽), `outer`(새끼 쪽) — 각 `uint16_t` 0~4095 |
-| `pc_cmd_t` | `packet.h` | `cmd`, `duty_pct`, `duration_ms` |
+| `pc_cmd_t` | `packet.h` | `cmd`, `duty_pct`, `count` (진동 횟수 0~`CMD_VIB_COUNT_MAX`) |
 
 ### 설정 헤더 (함수 없음)
 | 헤더 | 내용 | 담당 |
