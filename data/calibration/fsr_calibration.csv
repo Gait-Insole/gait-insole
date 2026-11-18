@@ -13,3 +13,30 @@ heel,220,15.1,scale,0.34,422,target 15kg; 1st trial; reference only (varies with
 heel,220,20.2,scale,0.38,466,target 20kg; 1st trial; reference only (varies with load distribution)
 heel,220,29.7,scale,0.40,496,target 30kg; 1st trial; reference only (varies with load distribution)
 heel,220,41.1,scale,0.41,513,target 40kg; 1st trial; reference only (varies with load distribution)
+sensor1,220,,unit_compare_one_foot_trial1,0.14,169,heel on coin; one-foot stance
+sensor1,220,,unit_compare_one_foot_trial2,0.11,138,heel on coin; one-foot stance
+sensor2,220,,unit_compare_one_foot_trial1,0.20,253,heel on coin; one-foot stance
+sensor2,220,,unit_compare_one_foot_trial2,0.14,178,heel on coin; one-foot stance
+sensor3,220,,unit_compare_one_foot_trial1,0.13,158,heel on coin; one-foot stance
+sensor3,220,,unit_compare_one_foot_trial2,0.10,126,heel on coin; one-foot stance
+heel,220,,creep_one_foot_0s,0.16,201,creep test
+heel,220,,creep_one_foot_10s,0.20,253,creep test
+heel,220,,creep_one_foot_30s,0.21,260,creep test
+heel,220,,posture_both_feet,0.23,286,3 FSRs on paper foot template
+inner,220,,posture_both_feet,0.19,239,3 FSRs on paper foot template
+outer,220,,posture_both_feet,0.04,54,3 FSRs on paper foot template
+heel,220,,posture_one_foot,0.13,157,3 FSRs on paper foot template
+inner,220,,posture_one_foot,0.43,537,3 FSRs on paper foot template
+outer,220,,posture_one_foot,0.17,208,3 FSRs on paper foot template
+heel,220,,posture_lean_inward,0.32,401,3 FSRs on paper foot template
+inner,220,,posture_lean_inward,0.51,637,3 FSRs on paper foot template
+outer,220,,posture_lean_inward,0.00,1,3 FSRs on paper foot template
+heel,220,,posture_lean_outward,0.19,237,3 FSRs on paper foot template
+inner,220,,posture_lean_outward,0.00,4,3 FSRs on paper foot template
+outer,220,,posture_lean_outward,0.15,192,3 FSRs on paper foot template
+heel,220,,posture_heel_only,0.42,522,3 FSRs on paper foot template
+inner,220,,posture_heel_only,0.00,0,3 FSRs on paper foot template
+outer,220,,posture_heel_only,0.00,1,3 FSRs on paper foot template
+heel,220,,posture_tiptoe,0.00,1,3 FSRs on paper foot template
+inner,220,,posture_tiptoe,0.18,224,3 FSRs on paper foot template
+outer,220,,posture_tiptoe,0.23,290,3 FSRs on paper foot template
