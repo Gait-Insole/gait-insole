@@ -50,6 +50,8 @@
 #define VIB_GPIO_AF         GPIO_AF_TIM4
 #define VIB_TIM             TIM4
 #define VIB_TIM_CLK         RCC_APB1Periph_TIM4    /* TIM4는 APB1 버스 */
+#define VIB_PWM_PERIOD      1000
+#define VIB_PWM_Prescaler   27
 
 /* ================= 버튼 (button.c) =================
  * PC13 (보드에 달린 파란 USER 버튼), EXTI13 */
@@ -81,5 +83,6 @@
 #define TICK_TIM_CLK        RCC_APB1Periph_TIM2
 #define TICK_IRQn           TIM2_IRQn
 #define TICK_IRQHandler     TIM2_IRQHandler
-
+#define SAMPLE_PRESCALER_MS 26880 
+#define SAMPLE_PERIOD_MS    20 //실제로 쓰이는 20ms 주기
 #endif /* BOARD_CONFIG_H */
