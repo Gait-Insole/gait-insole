@@ -119,15 +119,7 @@ static void handle_pc_commands(void)
     while (bt_read_byte(&b)) {
         if (packet_parse_byte(b, &cmd) && cmd.cmd == CMD_VIBRATE) {
             //vib_pattern(cmd.duty_pct, cmd.count);       /* 좌우 쏠림 경고 (PC가 판정), count번 진동 */
-            vib_pulse(cmd.duty_pct, cmd.duration_ms); //아래와 같은 에러가 나서 위 코드 주석 처리하고 임의로 수정했습니다.
-            /*1.Error[Pe136]: struct "<unnamed>#117" (declared at line 13 of "C:\gait-insole\firmware\App
-            \packet.h") has no field "count" C:\gait-insole\firmware\App\app.c 121*/
-
-            /*=> pc_cmd_t가 진동 시간(duration_ms)을 넘겨주는 구조이므로, vib_pattern(..., cmd.count) 
-            대신 vib_pulse(cmd.duty_pct, cmd.duration_ms)를 호출해야 packet.h의 구조체 정의와 일치하게 돼. 
-            (만약 PC 명령 프로토콜이 횟수 기반으로 바뀌어서 packet.h에 count를 추가하는 쪽이 맞다면 packet.h와 
-            packet.c를 수정하는 것이고, 현재 packet.h를 기준으로 한다면 app.c의 이 줄을 
-            vib_pulse(cmd.duty_pct, cmd.duration_ms)로 맞추는 게 맞지.) - 라고 하네요.*/
+            vib_pulse(cmd.duty_pct, cmd.duration_ms);      
         }
     }
 }
