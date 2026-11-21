@@ -27,7 +27,7 @@ main.c ── app_init() / app_loop()  만 호출
 fsr_read() → gait_update() → 이상하면 vib_pulse() → packet_build_data() → bt_send()
 ```
 
-PC에서 진동 명령이 오면: `bt_read_byte()` → `packet_parse_byte()` → `vib_pulse()`
+PC에서 진동 명령이 오면: `bt_read_byte()` → `packet_parse_byte()` → `vib_pattern()` (받은 횟수만큼 진동)
 
 **식당 비유**: `app.c`는 홀 매니저예요. 직접 요리는 안 하고 "주문 받아(fsr) → 요리해(gait) → 서빙해(bt)" 순서만 지시합니다. 각 모듈은 자기 요리만 잘하면 돼요. 그래서 다른 사람 파일을 열어볼 필요가 거의 없습니다.
 
@@ -38,7 +38,7 @@ PC에서 진동 명령이 오면: `bt_read_byte()` → `packet_parse_byte()` →
 | 역할 | 내가 수정하는 파일 | 채울 함수 |
 |---|---|---|
 | **A. 하드웨어** | `docs/` (회로도, 측정표), `data/` (측정값 CSV) | 코드 없음. 저항값·센서 좌표를 B·D에게 전달 |
-| **B. 펌웨어 코어** | `App/app.c`, `fsr.c`, `vib.c`, `button.c`, `board_config.h`, `app_config.h` | `fsr_init/read/calibrate_zero`, `vib_init/pulse/stop`, `button_init`, `tick_timer_init` + 각 IRQ 핸들러 |
+| **B. 펌웨어 코어** | `App/app.c`, `fsr.c`, `vib.c`, `button.c`, `board_config.h`, `app_config.h` | `fsr_init/read/calibrate_zero`, `vib_init/pulse/pattern/stop`, `button_init`, `tick_timer_init` + 각 IRQ 핸들러 |
 | **C. 통신·알고리즘** | `App/bt.c`, `packet.c`, `gait.c`, `protocol.h` | `bt_init/send` + USART IRQ, `packet_build_data/parse_byte`, `gait_update` |
 | **D. PC 시각화** | `pc_visualizer/` 전체 | MATLAB 화면 (`GaitVisualizer.m`) |
 
