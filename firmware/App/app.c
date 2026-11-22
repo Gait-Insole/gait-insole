@@ -46,7 +46,7 @@ static void tick_timer_init(void)
 
     RCC_APB1PeriphClockCmd(TICK_TIM_CLK, ENABLE);
 
-    /* 26.88MHz / (26880 * 20) = 50Hz (20ms 주기) */
+    /* 16MHz / (16000 * 20) = 50Hz (20ms 주기). 실제 클럭은 HSI 16MHz (SystemCoreClock=16000000 확인) */
     TIM_TimeBaseStructure.TIM_Prescaler = SAMPLE_PRESCALER_MS - 1;
     TIM_TimeBaseStructure.TIM_Period = SAMPLE_PERIOD_MS - 1;
     TIM_TimeBaseStructure.TIM_ClockDivision = TIM_CKD_DIV1;
@@ -118,8 +118,7 @@ static void handle_pc_commands(void)
     pc_cmd_t cmd;
     while (bt_read_byte(&b)) {
         if (packet_parse_byte(b, &cmd) && cmd.cmd == CMD_VIBRATE) {
-            //vib_pattern(cmd.duty_pct, cmd.count);       /* 좌우 쏠림 경고 (PC가 판정), count번 진동 */
-            vib_pulse(cmd.duty_pct, cmd.duration_ms);      
+            vib_pattern(cmd.duty_pct, cmd.count);       /* 좌우 쏠림 경고 (PC가 판정), count번 진동 */
         }
     }
 }

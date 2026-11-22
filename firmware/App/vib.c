@@ -78,16 +78,6 @@ static void start_on(uint8_t duty_pct, uint16_t on_ms, uint8_t pulses_left)
     set_output(duty_pct);
 }
 
-/* 켜짐 단계 시작 */
-static void start_on(uint8_t duty_pct, uint16_t on_ms, uint8_t pulses_left)
-{
-    s_duty_pct     = duty_pct;
-    s_pulses_left  = pulses_left;
-    s_is_on        = 1;
-    s_remaining_ms = on_ms;
-    set_output(duty_pct);
-}
-
 void vib_pulse(uint8_t duty_pct, uint16_t duration_ms)
 {
     if (duration_ms == 0) {
