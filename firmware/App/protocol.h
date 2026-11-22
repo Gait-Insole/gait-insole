@@ -28,9 +28,12 @@
 #define FLAG_EVERSION       (1u << 2)   /* 발이 바깥쪽으로 꺾임 */
 #define FLAG_CALIBRATED     (1u << 3)   /* 영점 보정이 끝난 상태 */
 
-/* ---- PC -> 보드 명령 패킷 (좌우 쏠림 진동 명령) ---- */
+/* ---- PC -> 보드 명령 패킷 (좌우 쏠림 진동 명령) ----
+ * AA 56 | 명령코드 | 세기(0~100%) | 횟수 | 체크섬(2~4번 바이트 XOR)
+ * 진동 1회 켜짐 시간과 쉬는 간격은 패킷에 없음 -> 보드에 고정 (app_config.h, 담당 B) */
 #define PKT_HEADER_CMD      0x56    /* 시작 표시 2번째 바이트: "명령 패킷"이라는 뜻 */
-#define PKT_CMD_LEN         6       /* AA 56 명령코드 세기 시간 체크섬 */
+#define PKT_CMD_LEN         6       /* AA 56 명령코드 세기 횟수 체크섬 */
 #define CMD_VIBRATE         0x01    /* 명령코드: 진동 */
+#define CMD_VIB_COUNT_MAX   5       /* 횟수 최대값. 더 크면 보드가 이 값으로 자름. 0이면 진동 즉시 정지 */
 
 #endif /* PROTOCOL_H */

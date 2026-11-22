@@ -1,15 +1,15 @@
 ﻿/**
- * app.c - 전체 흐름 담당 (식당의 홀 매니저 역할)
- * 담당: B
+- app.c - 전체 흐름 담당 (식당의 홀 매니저 역할)
+- 담당: B
  *
- * 직접 하드웨어를 다루지 않고, 다른 모듈의 함수를 순서대로 호출만 함.
- * (예외: 20ms마다 신호를 주는 타이머 설정만 여기에 있음)
+- 직접 하드웨어를 다루지 않고, 다른 모듈의 함수를 순서대로 호출만 함.
+- (예외: 20ms마다 신호를 주는 타이머 설정만 여기에 있음)
  *
- * 20ms마다 하는 일:
- *   fsr_read(센서 읽기) -> gait_update(이상 판정) -> 이상하면 진동
- *   -> packet_build_data(패킷 만들기) -> bt_send(PC로 전송)
- * 항상 하는 일:
- *   bt_read_byte(PC에서 온 바이트) -> packet_parse_byte(명령 해석) -> vib_pulse(진동)
+- 20ms마다 하는 일:
+-   fsr_read(센서 읽기) -> gait_update(이상 판정) -> 이상하면 진동
+-   -> packet_build_data(패킷 만들기) -> bt_send(PC로 전송)
+- 항상 하는 일:
+-   bt_read_byte(PC에서 온 바이트) -> packet_parse_byte(명령 해석) -> vib_pattern(횟수 진동)
  */
 #include "stm32f4xx.h"
 #include "board_config.h"
@@ -40,17 +40,42 @@ static uint8_t           s_calibrated;  /* 영점 보정을 했으면 1 */
 static void tick_timer_init(void)
 {
     /* TODO(B): TICK_TIM(TIM2) 업데이트 인터럽트를 SAMPLE_PERIOD_MS 주기로 설정
-     *          클럭: TICK_TIM_CLK, NVIC: TICK_IRQn  (lec7 실습 TIM2_Configuration 참고) */
+-          클럭: TICK_TIM_CLK, NVIC: TICK_IRQn  (lec7 실습 TIM2_Configuration 참고) */
+    TIM_TimeBaseInitTypeDef TIM_TimeBaseStructure;
+    NVIC_InitTypeDef NVIC_InitStructure;
+
+    RCC_APB1PeriphClockCmd(TICK_TIM_CLK, ENABLE);
+
+    /* 16MHz / (16000 * 20) = 50Hz (20ms 주기). 실제 클럭은 HSI 16MHz (SystemCoreClock=16000000 확인) */
+    TIM_TimeBaseStructure.TIM_Prescaler = SAMPLE_PRESCALER_MS - 1;
+    TIM_TimeBaseStructure.TIM_Period = SAMPLE_PERIOD_MS - 1;
+    TIM_TimeBaseStructure.TIM_ClockDivision = TIM_CKD_DIV1;
+    TIM_TimeBaseStructure.TIM_CounterMode = TIM_CounterMode_Up;
+    TIM_TimeBaseInit(TICK_TIM, &TIM_TimeBaseStructure);
+
+    TIM_ClearITPendingBit(TICK_TIM, TIM_IT_Update);
+    TIM_ITConfig(TICK_TIM, TIM_IT_Update, ENABLE);
+    TIM_Cmd(TICK_TIM, ENABLE);
+
+    NVIC_PriorityGroupConfig(NVIC_PriorityGroup_1);
+    NVIC_InitStructure.NVIC_IRQChannel = TICK_IRQn;
+    NVIC_InitStructure.NVIC_IRQChannelPreemptionPriority = 0;
+    NVIC_InitStructure.NVIC_IRQChannelSubPriority = 1;
+    NVIC_InitStructure.NVIC_IRQChannelCmd = ENABLE;
+    NVIC_Init(&NVIC_InitStructure);
 }
 
 /* 20ms 타이머 인터럽트. TICK_IRQHandler는 board_config.h에서 TIM2_IRQHandler로 바뀜.
- * 인터럽트 안에서는 짧게: 플래그 지우기 -> 시간 더하기 -> s_tick = 1 만 함.
- * 무거운 작업(측정, 전송)은 app_loop()에서 처리. */
+- 인터럽트 안에서는 짧게: 플래그 지우기 -> 시간 더하기 -> s_tick = 1 만 함.
+- 무거운 작업(측정, 전송)은 app_loop()에서 처리. */
 void TICK_IRQHandler(void)
 {
     /* TODO(B): TIM_ClearITPendingBit(TICK_TIM, TIM_IT_Update); */
-    s_time_ms += SAMPLE_PERIOD_MS;
-    s_tick = 1;
+    if (TIM_GetITStatus(TICK_TIM, TIM_IT_Update) != RESET) {
+        TIM_ClearITPendingBit(TICK_TIM, TIM_IT_Update);
+        s_time_ms += SAMPLE_PERIOD_MS;
+        s_tick = 1;
+    }
 }
 
 void app_init(void)
@@ -93,7 +118,7 @@ static void handle_pc_commands(void)
     pc_cmd_t cmd;
     while (bt_read_byte(&b)) {
         if (packet_parse_byte(b, &cmd) && cmd.cmd == CMD_VIBRATE) {
-            vib_pulse(cmd.duty_pct, cmd.duration_ms);   /* 좌우 쏠림 경고 (PC가 판정) */
+            vib_pattern(cmd.duty_pct, cmd.count);       /* 좌우 쏠림 경고 (PC가 판정), count번 진동 */
         }
     }
 }

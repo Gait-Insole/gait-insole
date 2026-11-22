@@ -670,7 +670,7 @@ classdef GaitVisualizer < handle
         function sendVibrate(obj, foot, now_s)
             c = obj.cfg;
             k = find(obj.FOOTS == foot);
-            cmd = buildVibrateCmd(c.vib_duty_pct, c.vib_duration_ms);
+            cmd = buildVibrateCmd(c.vib_duty_pct, c.vib_count);
             hex = strjoin(cellstr(dec2hex(cmd)), ' ');
             why = sprintf('%s 쪽으로 쏠림', obj.FOOT_NAMES{k});
             i = find(strcmp({obj.links.foot}, foot), 1);
@@ -685,7 +685,7 @@ classdef GaitVisualizer < handle
             end
             if obj.recording
                 obj.recEvents(end + 1) = struct('t_s', now_s, 'foot', foot, 'event', ...
-                    sprintf('vibrate duty=%d%% duration=%dms', c.vib_duty_pct, c.vib_duration_ms));
+                    sprintf('vibrate duty=%d%% count=%d', c.vib_duty_pct, c.vib_count));
             end
         end
 

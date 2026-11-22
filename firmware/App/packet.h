@@ -13,7 +13,7 @@
 typedef struct {
     uint8_t  cmd;          /* 명령 종류 (CMD_VIBRATE) */
     uint8_t  duty_pct;     /* 진동 세기 0~100% */
-    uint16_t duration_ms;  /* 진동 시간(ms) */
+    uint8_t  count;        /* 진동 횟수 0~CMD_VIB_COUNT_MAX (0이면 정지) */
 } pc_cmd_t;
 
 /* 센서 값 등을 protocol.h 형식대로 16바이트 배열 out에 채움 */
