@@ -3,6 +3,7 @@
  *
  * 저장소 루트에서 컴파일 (gait.c를 이 파일이 직접 include 하므로 따로 넣지 않음):
  *   gcc -std=c99 -Wall -I firmware/App tools/c_tests/test_gait.c -o test_gait
+ *   (뒤꿈치 강타를 켠 상태로 테스트: 위 명령에 -DGAIT_HEEL_STRIKE_ENABLE=1 추가)
  *
  * 사용법
  *   ./test_gait                       가짜 걸음(정상/내번/외번/강타/서 있기/툭 건드림)으로 판정 확인
@@ -12,7 +13,8 @@
  * 걸음별 표의 숫자를 정상 걸음 vs 이상한 걸음끼리 비교해서 gait.c 맨 위 기준값을 정하면 됨
  *   heel_peak : 닿은 직후 뒤꿈치 최고값          -> GAIT_HEEL_PEAK_MIN
  *   heel_rise : 닿은 직후 20ms 최대 증가량       -> GAIT_HEEL_RISE_MAX
- *   outer%    : 걸음 동안 새끼 쪽 비율           -> GAIT_INV_OUTER_PCT_MIN (내번, 큼) / GAIT_EVE_OUTER_PCT_MAX (외번, 작음)
+ *   inner%    : 걸음 동안 엄지 쪽 비율           -> GAIT_INNER_HEAVY_PCT (안쪽 쏠림, 큼) / GAIT_OUTER_HEAVY_PCT (바깥쪽 쏠림, 작음)
+ *   (안쪽/바깥쪽 쏠림은 GAIT_CONSEC_STEPS 걸음 연속일 때만 flag가 나옴)
  */
 #include <stdio.h>
 #include <stdlib.h>
@@ -36,7 +38,7 @@ static void flag_text(uint8_t f, char *buf)
 
 static void print_header(void)
 {
-    printf("step  start_ms  stance_ms  heel_peak  heel_rise  fore_n  outer%%  flags\n");
+    printf("step  start_ms  stance_ms  heel_peak  heel_rise  fore_n  inner%%  flags\n");
     printf("----  --------  ---------  ---------  ---------  ------  ------  -----\n");
 }
 
@@ -58,7 +60,7 @@ static int feed(uint32_t t, uint16_t heel, uint16_t inner, uint16_t outer)
         printf("%4d  %8lu  %9lu  %9u  %9u  %6u  %5u%%  %s\n",
                s_step_no, (unsigned long)s_step.start_ms, (unsigned long)(t - s_step.start_ms),
                s_step.heel_peak, s_step.heel_rise_max, s_step.fore_samples,
-               step_outer_pct(), buf);
+               step_inner_pct(), buf);
         s_was_contact = s_in_contact;
         return s_step_flags;
     }
@@ -67,7 +69,7 @@ static int feed(uint32_t t, uint16_t heel, uint16_t inner, uint16_t outer)
 }
 
 /* ---------------- 가짜 걸음 ---------------- */
-typedef enum { W_NORMAL, W_INVERSION, W_EVERSION, W_HEEL_STRIKE, W_STANDING, W_TAP } walk_t;
+typedef enum { W_NORMAL, W_INNER_HEAVY, W_OUTER_HEAVY, W_HEEL_STRIKE, W_STANDING, W_TAP } walk_t;
 
 static uint16_t ramp(uint32_t t, uint32_t t0, uint32_t t1, uint32_t t2, uint32_t t3, uint16_t peak)
 {   /* t0~t1 올라감, t1~t2 유지, t2~t3 내려감 */
@@ -83,23 +85,23 @@ static uint32_t s_t;   /* 가짜 데이터의 현재 시각 */
 static int fake_step(walk_t w)
 {
     uint32_t stance = (w == W_STANDING) ? 3000 : (w == W_TAP) ? 100 : 600;
-    /* 값 크기는 A의 측정(220옴)에 맞춤: 한 발 서기 뒤꿈치 ~450, 정상 자세 새끼 쪽 비율 18~28% */
-    uint16_t heel_peak  = 450, inner_peak = 500, outer_peak = 150;
+    /* 값 크기는 A의 보행 측정(슬리퍼, 220옴)에 맞춤: 걸을 때 뒤꿈치 ~200, 평소 엄지 쪽 비율 ~50% */
+    uint16_t heel_peak  = 200, inner_peak = 150, outer_peak = 150;
     uint32_t heel_up    = 100;                       /* 0 -> 최고값까지 걸리는 시간 */
     int      result     = -1;
 
-    if (w == W_INVERSION)   { inner_peak = 20;  outer_peak = 300; }
-    if (w == W_EVERSION)    { inner_peak = 550; outer_peak = 10;  }
-    if (w == W_HEEL_STRIKE) { heel_peak  = 520; heel_up = 20; }
+    if (w == W_INNER_HEAVY) { inner_peak = 300; outer_peak = 20;  }   /* 엄지 쪽 ~94% */
+    if (w == W_OUTER_HEAVY) { inner_peak = 3;   outer_peak = 300; }   /* 엄지 쪽 ~1% */
+    if (w == W_HEEL_STRIKE) { heel_peak  = 450; heel_up = 20; }
 
     for (uint32_t t = 0; t < stance + 400; t += 20) {
         uint16_t h, i, o;
         if (w == W_STANDING) {                       /* 가만히 서 있음 (엄지 쪽 많이) */
-            h = ramp(t, 0, 100, stance - 100, stance, 290);
-            i = ramp(t, 0, 100, stance - 100, stance, 240);
-            o = ramp(t, 0, 100, stance - 100, stance, 50);
+            h = ramp(t, 0, 100, stance - 100, stance, 190);
+            i = ramp(t, 0, 100, stance - 100, stance, 40);
+            o = ramp(t, 0, 100, stance - 100, stance, 55);
         } else if (w == W_TAP) {                     /* 살짝 툭 */
-            h = ramp(t, 0, 40, 60, stance, 100);
+            h = ramp(t, 0, 40, 60, stance, 150);
             i = o = 0;
         } else {                                     /* 뒤꿈치 -> 앞꿈치 순서로 실림 */
             h = ramp(t, 0, heel_up, heel_up, 350, heel_peak);
@@ -118,16 +120,23 @@ static int run_fake(void)
     struct { walk_t w; const char *name; uint8_t expect; } plan[] = {
         { W_NORMAL,      "normal",      0 },
         { W_NORMAL,      "normal",      0 },
-        { W_INVERSION,   "inversion",   FLAG_INVERSION },
-        { W_EVERSION,    "eversion",    FLAG_EVERSION },
-        { W_HEEL_STRIKE, "heel_strike", FLAG_HEEL_STRIKE },
-        { W_STANDING,    "standing 3s", 0 },
-        { W_TAP,         "tap",         0 },
+        { W_INNER_HEAVY, "inner 1st",   0 },                       /* 1걸음만으로는 안 울림 */
+        { W_INNER_HEAVY, "inner 2nd",   GAIT_FLAG_INNER_HEAVY },   /* 2걸음 연속 -> 알림 */
+        { W_NORMAL,      "normal",      0 },                       /* 연속 끊김 */
+        { W_OUTER_HEAVY, "outer 1st",   0 },
+        { W_OUTER_HEAVY, "outer 2nd",   GAIT_FLAG_OUTER_HEAVY },
+        { W_OUTER_HEAVY, "outer 3rd",   GAIT_FLAG_OUTER_HEAVY },   /* 계속 쏠리면 계속 알림 */
+        { W_HEEL_STRIKE, "heel_strike", GAIT_HEEL_STRIKE_ENABLE ? FLAG_HEEL_STRIKE : 0 },   /* 켜져 있으면 1걸음에 바로 */
+        { W_INNER_HEAVY, "inner 1st",   0 },
+        { W_TAP,         "tap",         0 },                       /* 툭 건드림은 연속을 안 끊음 */
+        { W_INNER_HEAVY, "inner 2nd",   GAIT_FLAG_INNER_HEAVY },
+        { W_STANDING,    "standing 3s", 0 },                       /* 서 있기는 연속을 끊음 */
+        { W_INNER_HEAVY, "inner 1st",   0 },
         { W_NORMAL,      "normal",      0 },
     };
     int n = (int)(sizeof plan / sizeof plan[0]);
     int fail = 0;
-    int got[16];
+    int got[32];
 
     printf("== fake walk ==\n");
     print_header();
