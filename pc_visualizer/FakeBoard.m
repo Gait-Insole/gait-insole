@@ -33,8 +33,8 @@ classdef FakeBoard < handle
         HEEL_END = 0.35         % 주기 중 뒤꿈치가 눌리는 구간 0 ~ 0.35
         FORE_START = 0.15       % 앞꿈치가 눌리는 구간 0.15 ~ 0.62 (그 뒤는 발이 떠 있음)
         FORE_END = 0.62
-        PEAK = 2500             % 체중 50%일 때 센서 최대값 (ADC)
-        NOISE = 20              % 센서 잡음 크기 (ADC)
+        PEAK = 400              % 체중 50%일 때 센서 최대값 (ADC). 220옴 실측: 걸을 때 약 370, 한 발 서기 약 450
+        NOISE = 5               % 센서 잡음 크기 (ADC). 실측: 발 뗐을 때 0~9
         ERROR_PROB = 0.02       % 오류 종류별 발생 확률 (패킷당)
         EVENT_PROB = 0.3        % 착지 1번당 이벤트 Flag가 켜질 확률
     end
