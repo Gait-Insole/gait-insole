@@ -10,8 +10,8 @@ static volatile uint8_t s_pressed;   /* 인터럽트에서 1로 세팅, button_t
 
 void button_init(void)
 {
-    /* TODO(B): BTN_GPIO_PORT/PIN 입력 모드, SYSCFG로 BTN_EXTI_PORTSRC/PINSRC 연결,
--          BTN_EXTI_LINE 하강 엣지, NVIC에 BTN_IRQn 활성화 (lec5 인터럽트 참고) */
+    /*BTN_GPIO_PORT/PIN 입력 모드, SYSCFG로 BTN_EXTI_PORTSRC/PINSRC 연결,
+-          BTN_EXTI_LINE 하강 엣지, NVIC에 BTN_IRQn 활성화*/
     RCC_AHB1PeriphClockCmd(BTN_GPIO_CLK, ENABLE);
     RCC_APB2PeriphClockCmd(RCC_APB2Periph_SYSCFG, ENABLE);
 
@@ -51,7 +51,6 @@ uint8_t button_take_press(void)
 - 버튼이 한 번에 여러 번 눌린 것처럼 튀면(채터링) 시간 간격 체크 추가 => 확인 후 수정 */
 void BTN_IRQHandler(void)
 {
-    /* TODO(B): if (EXTI_GetITStatus(BTN_EXTI_LINE) != RESET) { EXTI_ClearITPendingBit(BTN_EXTI_LINE); ... } */
     if (EXTI_GetITStatus(BTN_EXTI_LINE) != RESET) {
         EXTI_ClearITPendingBit(BTN_EXTI_LINE);
         s_pressed = 1;

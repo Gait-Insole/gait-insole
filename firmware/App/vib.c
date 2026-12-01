@@ -18,7 +18,7 @@ static uint8_t  s_duty_pct;       /* 켜짐 단계에서 쓸 세기 */
 /* 실제 출력 세기 바꾸기 (0이면 꺼짐) */
 static void set_output(uint8_t duty_pct)
 {
-    /* TODO(B): duty_pct(0~100%)를 CCR 값으로 바꿔서 VIB_TIM 채널 1에 설정 */
+    /*duty_pct(0~100%)를 CCR 값으로 바꿔서 VIB_TIM 채널 1에 설정 */
     uint16_t arr = VIB_TIM->ARR;
     uint16_t ccr;
 
@@ -35,7 +35,7 @@ static void set_output(uint8_t duty_pct)
 
 void vib_init(void)
 {
-    /* TODO(B): VIB_GPIO_PIN을 AF 모드(VIB_GPIO_AF)로 + VIB_TIM 채널 1 PWM 설정 (lec7 PWM 실습 코드 참고) */
+    /* VIB_GPIO_PIN을 AF 모드(VIB_GPIO_AF)로 + VIB_TIM 채널 1 PWM 설정*/
     RCC_AHB1PeriphClockCmd(VIB_GPIO_CLK, ENABLE);
     RCC_APB1PeriphClockCmd(VIB_TIM_CLK, ENABLE);
 

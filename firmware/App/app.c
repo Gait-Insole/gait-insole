@@ -39,8 +39,8 @@ static uint8_t           s_calibrated;  /* 영점 보정을 했으면 1 */
 /* 20ms마다 인터럽트가 걸리도록 타이머 설정 */
 static void tick_timer_init(void)
 {
-    /* TODO(B): TICK_TIM(TIM2) 업데이트 인터럽트를 SAMPLE_PERIOD_MS 주기로 설정
--          클럭: TICK_TIM_CLK, NVIC: TICK_IRQn  (lec7 실습 TIM2_Configuration 참고) */
+    /* TICK_TIM(TIM2) 업데이트 인터럽트를 SAMPLE_PERIOD_MS 주기로 설정
+-          클럭: TICK_TIM_CLK, NVIC: TICK_IRQn*/
     TIM_TimeBaseInitTypeDef TIM_TimeBaseStructure;
     NVIC_InitTypeDef NVIC_InitStructure;
 
@@ -70,7 +70,6 @@ static void tick_timer_init(void)
 - 무거운 작업(측정, 전송)은 app_loop()에서 처리. */
 void TICK_IRQHandler(void)
 {
-    /* TODO(B): TIM_ClearITPendingBit(TICK_TIM, TIM_IT_Update); */
     if (TIM_GetITStatus(TICK_TIM, TIM_IT_Update) != RESET) {
         TIM_ClearITPendingBit(TICK_TIM, TIM_IT_Update);
         s_time_ms += SAMPLE_PERIOD_MS;
@@ -134,7 +133,6 @@ static void run_one_tick(void)
     flags = gait_update(&s, s_time_ms);    /* 2. 잘못된 착지인지 판정 */
     if (flags & (FLAG_HEEL_STRIKE | FLAG_INVERSION | FLAG_EVERSION)) {
         vib_pulse(80, 200);                /* 3. 이상하면 세기 80%로 0.2초 진동 */
-                                           /* TODO(C): 이벤트마다 세기/길이 다르게 할지 결정 */
     }
     if (s_calibrated) {
         flags |= FLAG_CALIBRATED;

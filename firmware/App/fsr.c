@@ -11,9 +11,9 @@ static volatile uint16_t s_raw[3]; /* FSR_DMA_STREAM 순환 모드로 3채널 AD
 
 void fsr_init(void)
 {
-    /* TODO(B): FSR_GPIO_PORT의 FSR_GPIO_PINS를 아날로그 입력 모드로
-- TODO(B): FSR_ADC를 스캔 모드로, FSR_CH_HEEL/INNER/OUTER 3채널, 12비트
-- TODO(B): FSR_DMA_STREAM 순환 모드로 ADC 값을 배열 s_raw[3]에 자동 저장 (lec8 ADC 참고) */
+    /* -FSR_GPIO_PORT의 FSR_GPIO_PINS를 아날로그 입력 모드로,
+       -FSR_ADC를 스캔 모드로, FSR_CH_HEEL/INNER/OUTER 3채널, 12비트
+       -FSR_DMA_STREAM 순환 모드로 ADC 값을 배열 s_raw[3]에 자동 저장*/
     GPIO_InitTypeDef GPIO_InitStructure;
     DMA_InitTypeDef DMA_InitStructure;
     ADC_CommonInitTypeDef ADC_CommonInitStructure;
@@ -75,7 +75,7 @@ void fsr_init(void)
 
 void fsr_read(fsr_sample_t *out)
 {
-    /* TODO(B): DMA 배열에서 값 복사 -> s_zero 빼기 -> 음수가 되면 0으로 */
+    /*DMA 배열에서 값 복사 -> s_zero 빼기 -> 음수가 되면 0으로 */
     int h;
     int i;
     int o;
@@ -95,7 +95,7 @@ void fsr_read(fsr_sample_t *out)
 
 void fsr_calibrate_zero(void)
 {
-    /* TODO(B): 원시값 몇 개를 평균 내서 s_zero에 저장 */
+    /*원시값 몇 개를 평균 내서 s_zero에 저장 */
     int samples = 16;
     int sum_h = 0;
     int sum_i = 0;
