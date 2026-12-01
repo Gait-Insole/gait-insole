@@ -32,7 +32,7 @@
  *   아래 HEEL 기준값이 아직 추측값(3초 스냅샷으로는 착지 순간을 볼 수 없음)이라 일단 끔.
  *   0이어도 강타 관련 값은 계속 계산함 (test_gait.c 표에 heel_peak / heel_rise 로 나옴) -> 50Hz 녹화로 기준을 정한 뒤 1로 */
 #ifndef GAIT_HEEL_STRIKE_ENABLE
-#define GAIT_HEEL_STRIKE_ENABLE 0
+#define GAIT_HEEL_STRIKE_ENABLE 1
 #endif
 
 #define GAIT_CONTACT_MIN        100     /* 센서 3개 합이 이 값 이상 -> 발이 닿음 */

@@ -23,10 +23,10 @@ cfg.foot_outline_mm = [  0  -36;  18 -32;  32 -15;  36  10;  38  60;  45 110
 % ---- 좌우 쏠림 판정 ----
 % TODO(C·D): 양발 데이터로 기준 결정 (3주차)
 % 하중 = 발마다 센서 3개 ADC 값의 합 (ADC→kg 측정표가 나오면 변환 추가)
-cfg.shift_threshold_pct = 60;       % 한쪽 하중 비율이 이 % 이상이면 쏠림
+cfg.shift_threshold_pct = 70;       % 한쪽 하중 비율이 이 % 이상이면 쏠림
 cfg.shift_window_s      = 3;        % 최근 몇 초 평균으로 비율을 계산할지
-cfg.shift_hold_s        = 1;        % 쏠림이 몇 초 계속되어야 진동을 보낼지
-cfg.shift_cooldown_s    = 3;        % 진동을 보낸 뒤 몇 초 동안 다시 보내지 않을지
+cfg.shift_hold_s        = 2;        % 쏠림이 몇 초 계속되어야 진동을 보낼지
+cfg.shift_cooldown_s    = 5;        % 진동을 보낸 뒤 몇 초 동안 다시 보내지 않을지
 cfg.shift_min_total     = 300;      % 양발 평균 하중 합이 이보다 작으면(안 신고 있음) 판정 안 함
 
 % ---- 좌우 쏠림 진동 명령 ----
