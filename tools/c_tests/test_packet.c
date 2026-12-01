@@ -1,13 +1,4 @@
-/**
- * test_packet.c - packet.c 를 보드 없이 PC에서 테스트 (담당: C)
- *
- * 저장소 루트에서:
- *   gcc -std=c99 -Wall -I firmware/App tools/c_tests/test_packet.c firmware/App/packet.c -o test_packet
- *   ./test_packet        (Windows: test_packet.exe)
- *
- * 기대값은 pc_visualizer/tests/testParsePacketStream.m 과 같은 예제를 씀
- * -> 여기서 통과하면 MATLAB(buildDataPacket/parsePacketStream)과 바이트가 똑같다는 뜻
- */
+/* packet.c 를 보드 없이 PC에서 테스트 */
 #include <stdio.h>
 #include <string.h>
 #include "packet.h"
@@ -25,7 +16,6 @@ static void print_hex(const uint8_t *p, int n)
 
 static void test_build(void)
 {
-    /* MATLAB testSameAsPythonExample: buildDataPacket('L', 0, 0, 100, 200, 300, 0) */
     uint8_t      expected[16] = { 0xAA, 0x55, 'L', 0, 0, 0, 0, 0, 100, 0, 200, 0, 44, 1, 0, 0 };
     fsr_sample_t s = { 100, 200, 300 };
     uint8_t      pkt[PKT_DATA_LEN];
@@ -35,7 +25,6 @@ static void test_build(void)
     print_hex(pkt, 16);
     CHECK(memcmp(pkt, expected, 16) == 0, "build: same bytes as MATLAB buildDataPacket");
 
-    /* MATLAB testSinglePacketFields: 시간 0x01020304 -> 04 03 02 01 */
     fsr_sample_t s2 = { 100, 2000, 4095 };
     packet_build_data(pkt, 7, 0x01020304u, &s2, 5);
     CHECK(pkt[4] == 4 && pkt[5] == 3 && pkt[6] == 2 && pkt[7] == 1, "build: time little endian");
@@ -56,7 +45,6 @@ static int feed(const uint8_t *bytes, int n, pc_cmd_t *out)
 static void test_parse(void)
 {
     pc_cmd_t c;
-    /* MATLAB buildVibrateCmd(80, 3) = AA 56 01 50 03 52 (01^50^03) */
     uint8_t vib[6] = { 0xAA, 0x56, 0x01, 80, 3, 0x01 ^ 80 ^ 3 };
 
     memset(&c, 0, sizeof c);
@@ -79,7 +67,6 @@ static void test_parse(void)
     uint8_t stop[6] = { 0xAA, 0x56, 0x01, 80, 0, 0x01 ^ 80 ^ 0 };
     CHECK(feed(stop, 6, &c) == 1 && c.count == 0, "parse: count 0 (stop)");
 
-    /* 1바이트씩 나눠 들어와도 동작 (실제로는 인터럽트 -> 링버퍼 -> 1바이트씩) */
     int found = 0;
     for (int i = 0; i < 6; i++) found += packet_parse_byte(vib[i], &c);
     CHECK(found == 1, "parse: byte-by-byte");
